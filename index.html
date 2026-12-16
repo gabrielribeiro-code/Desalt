@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desalt Produtora Audiovisual</title>
+<meta name="description" content="Produtora audiovisual de Joinville para empresas. Veja como o seu perfil aparece, monte sua seleção de filmes, conteúdo e fotos e fale com a equipe pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desalt Produtora Audiovisual">
+<meta property="og:title" content="Desalt Produtora Audiovisual">
+<meta property="og:description" content="Produtora audiovisual de Joinville para empresas. Veja como o seu perfil aparece, monte sua seleção de filmes, conteúdo e fotos e fale com a equipe pelo WhatsApp.">
+<!-- Depois de publicar, troque o caminho abaixo pela URL completa da imagem (ex.: https://seusite.github.io/assets/img/f1.jpg) -->
+<meta property="og:image" content="assets/img/f1.jpg">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="assets/img/simb_black.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -145,19 +154,19 @@
     <h2>Agora conte um pouco <em>da sua empresa.</em></h2>
     <p class="lead">Para propormos a solução mais eficaz, precisamos entender o que você vende, para quem e o que está te travando hoje — ou qual resultado você busca.</p>
     <form class="form" onsubmit="return false">
-      <div class="field"><label for="f1">Seu nome</label><input id="f1" placeholder="Como podemos te chamar"></div>
-      <div class="field"><label for="f2">Empresa</label><input id="f2" placeholder="Nome da empresa"></div>
+      <div class="field"><label for="f1">Seu nome *</label><input id="f1" placeholder="Como podemos te chamar" autocomplete="name"><small class="erro-txt" id="erro-f1" aria-live="polite"></small></div>
+      <div class="field"><label for="f2">Empresa *</label><input id="f2" placeholder="Nome da empresa"><small class="erro-txt" id="erro-f2" aria-live="polite"></small></div>
       <div class="field"><label for="f3">Ramo</label>
         <select id="f3"><option value="">Selecione</option><option>Comércio</option><option>Serviços</option><option>Indústria</option><option>Outro</option></select>
       </div>
       <div class="field"><label for="f3b">Em uma linha, o que vocês fazem?</label><input id="f3b" placeholder="Ex.: móveis sob medida para apartamentos"></div>
-      <div class="field"><label for="f6">Instagram da empresa</label><input id="f6" placeholder="@suaempresa — se ainda não tem, deixe em branco"></div>
+      <div class="field"><label for="f6">Instagram da empresa (opcional)</label><input id="f6" maxlength="31" autocomplete="off" placeholder="@suaempresa"><small class="erro-txt" id="erro-f6" aria-live="polite"></small><small class="ajuda-txt">Digite o @ exatamente como aparece no Instagram. Se não tiver, deixe em branco.</small></div>
       <div class="field"><label for="f4">Já posta hoje?</label>
         <select id="f4"><option>Não posto nada</option><option>Posto de vez em quando</option><option>Posto toda semana</option></select>
       </div>
       <div class="field full"><label for="f5">O que o cliente mais pergunta antes de fechar?</label><textarea id="f5" placeholder="Preço, prazo, acabamento, onde vocês ficam, se vale a pena..."></textarea></div>
       <div class="field full"><button class="btn dark" id="wa" type="button">Enviar no WhatsApp com a minha seleção</button>
-        <p class="hint-small">Vai junto o que você escolheu na simulação lá em cima.</p></div>
+        <p class="hint-small">Campos com * são obrigatórios. Vai junto o que você escolheu na simulação lá em cima.</p></div>
     </form>
   </div>
 </section>
@@ -247,7 +256,7 @@
         <img class="foot-logo" src="assets/img/index-5.png" alt="Desalt Produtora Audiovisual">
       </div>
       <div class="foot-contact">
-        <a href="https://instagram.com/desalt.prod" target="_blank" rel="noopener"><span class="fc-i">@</span><span><small>Instagram</small>@desalt.prod</span></a>
+        <a href="https://instagram.com/desalt.prod" target="_blank" rel="noopener"><span class="fc-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><span><small>Instagram</small>@desalt.prod</span></a>
         <a href="https://wa.me/5547991046447?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Desalt." target="_blank" rel="noopener"><span class="fc-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.7l1.2-1.2 2 .9c-.2 1.3-1.2 2-2.4 1.9-3.6-.4-6.4-3.2-6.8-6.8-.1-1.2.6-2.2 1.9-2.4l.9 2z" stroke-width="1.3"/></svg></span><span><small>WhatsApp</small>(47) 99104-6447</span></a>
       </div>
     </div>
