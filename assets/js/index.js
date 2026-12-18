@@ -63,25 +63,54 @@
   }
 
   /* ---------- celular ---------- */
-  /* fotos de trabalhos do próprio site, embaralhadas a cada visita */
-  var FOTOS=['assets/img/f1.jpg','assets/img/f2.jpg','assets/img/f3.jpg','assets/img/f4.jpg','assets/img/duo.jpg','assets/img/primeiro-trabalho.jpg','assets/img/sobre-21.jpg'];
-  FOTOS.sort(function(){return Math.random()-0.5;});
-  function tipoDe(t){
-    if(/Foto/i.test(t)) return 'Foto';
-    if(/Drone/i.test(t)) return 'Aéreo';
-    if(/Entrevista/i.test(t)) return 'Depoimento';
-    if(/curto|Pacote/i.test(t)) return 'Reel';
-    return 'Vídeo';
+  /* ---------- conteúdo demonstrativo do simulador ----------
+     Ilustrações próprias (não são trabalhos reais de clientes).
+     Cada tipo aparece uma única vez na grade, por isso não há repetição. */
+  var SUB_CONTEUDO={
+    "Pacote de vídeos para redes sociais":["reel_produto","reel_como","reel_duvida"],
+    "Fotografia profissional":["foto_produto","foto_ambiente","foto_equipe"],
+    "Captação com drone":["drone_fachada","drone_terreno","drone_noite"],
+    "Entrevistas e depoimentos":["depo_1","depo_2","depo_3"],
+    "Vídeos curtos para as redes sociais":["corte_1","corte_2","corte_3"]
+  };
+  var CAPA={reel_produto:"Reel · produto",reel_como:"Reel · como funciona",reel_duvida:"Reel · dúvidas",
+    foto_produto:"Foto · produto",foto_ambiente:"Foto · ambiente",foto_equipe:"Foto · equipe",
+    drone_fachada:"Drone · fachada",drone_terreno:"Drone · terreno",drone_noite:"Drone · noite",
+    depo_1:"Depoimento",depo_2:"Depoimento",depo_3:"Depoimento",corte_1:"Corte · destaque",corte_2:"Corte · bastidores",corte_3:"Corte · resultado"};
+  function tileSVG(k){
+    var W=240,H=300,base="", corpo="", cor=k.split("_")[0];
+    var fundo={reel:"#1d2027",foto:"#e8e6df",drone:"#5d7083",depo:"#262626",corte:"#141414"}[cor];
+    var claro=(cor==="foto");
+    var ink=claro?"#0b0b0b":"#f4f3ef", mid=claro?"#8a887f":"#7d7b74";
+    var etiqueta='<rect x="12" y="264" width="'+(CAPA[k].length*6.6+24)+'" height="24" rx="12" fill="'+(claro?"#0b0b0b":"#ffffff")+'" opacity=".9"/>'+
+                 '<text x="24" y="280" font-size="11" font-family="Hanken Grotesk,Arial,sans-serif" fill="'+(claro?"#ffffff":"#0b0b0b")+'">'+CAPA[k]+'</text>'+
+                 '<text x="228" y="22" text-anchor="end" font-size="9" font-family="Hanken Grotesk,Arial,sans-serif" fill="'+mid+'">EXEMPLO</text>';
+    switch(k){
+      case "reel_produto": corpo='<circle cx="120" cy="140" r="62" fill="#2563eb"/><rect x="92" y="108" width="56" height="64" rx="8" fill="#fff"/><rect x="100" y="122" width="40" height="8" rx="4" fill="#2563eb"/>'; break;
+      case "reel_como": corpo='<rect x="78" y="60" width="84" height="150" rx="14" fill="none" stroke="'+ink+'" stroke-width="3"/><path d="M104 120l22 14-22 14z" fill="'+ink+'"/><rect x="40" y="224" width="160" height="6" rx="3" fill="#2563eb"/><rect x="40" y="236" width="100" height="6" rx="3" fill="'+mid+'"/>'; break;
+      case "reel_duvida": corpo='<rect x="44" y="70" width="152" height="92" rx="20" fill="'+ink+'"/><path d="M76 160l-10 22 26-14z" fill="'+ink+'"/><text x="120" y="130" text-anchor="middle" font-size="60" font-family="Instrument Serif,Georgia,serif" fill="'+fundo+'">?</text>'; break;
+      case "foto_produto": corpo='<ellipse cx="120" cy="206" rx="78" ry="12" fill="#c9c6bd"/><rect x="84" y="110" width="72" height="96" rx="6" fill="#2563eb"/><rect x="92" y="128" width="56" height="18" fill="#fff"/><rect x="150" y="150" width="30" height="56" rx="4" fill="#0b0b0b"/>'; break;
+      case "foto_ambiente": corpo='<rect x="30" y="50" width="180" height="150" fill="#d2cfc5"/><rect x="58" y="78" width="64" height="70" fill="#f4f3ef"/><rect x="134" y="78" width="48" height="90" fill="#b6b2a6"/><rect x="40" y="200" width="160" height="10" fill="#8a887f"/>'; break;
+      case "foto_equipe": corpo='<rect x="46" y="84" width="54" height="78" rx="8" fill="#0b0b0b"/><rect x="93" y="70" width="54" height="92" rx="8" fill="#2563eb"/><rect x="140" y="92" width="54" height="70" rx="8" fill="#8a887f"/><rect x="60" y="176" width="120" height="6" rx="3" fill="#8a887f"/>'; break;
+      case "drone_fachada": corpo='<rect x="36" y="100" width="168" height="120" fill="#c8c2b6"/>'+[0,1,2,3,4].map(function(i){return '<rect x="'+(50+i*30)+'" y="116" width="18" height="20" fill="#5d7083"/>';}).join('')+'<rect x="36" y="232" width="168" height="8" fill="#2a2f36"/>'; break;
+      case "drone_terreno": corpo='<rect x="26" y="60" width="188" height="180" fill="#6f8160"/><path d="M26 120h188M26 180h188" stroke="#4f5f44" stroke-width="4"/><rect x="60" y="140" width="50" height="34" fill="#c8c2b6"/><rect x="132" y="150" width="46" height="26" fill="#9a8c74"/>'; break;
+      case "drone_noite": corpo='<rect x="0" y="0" width="240" height="300" fill="#0f1420"/>'+[0,1,2,3,4,5,6,7,8,9].map(function(i){return '<circle cx="'+(24+(i*37)%200)+'" cy="'+(60+(i*53)%170)+'" r="2.5" fill="#fbbf24"/>';}).join('')+'<path d="M24 230h192" stroke="#334155" stroke-width="3"/>'; break;
+      case "depo_1": case "depo_2": case "depo_3":
+        var v=+k.slice(-1);
+        corpo='<circle cx="'+(60+v*40)+'" cy="'+(80+v*18)+'" r="'+(26+v*6)+'" fill="#2563eb" opacity=".9"/><text x="36" y="150" font-size="96" font-family="Instrument Serif,Georgia,serif" fill="#f4f3ef">“</text><rect x="36" y="178" width="'+(170-v*24)+'" height="6" rx="3" fill="#f4f3ef" opacity=".7"/><rect x="36" y="194" width="'+(130-v*16)+'" height="6" rx="3" fill="#f4f3ef" opacity=".5"/><rect x="36" y="210" width="'+(100-v*10)+'" height="6" rx="3" fill="#f4f3ef" opacity=".35"/>'; break;
+      case "corte_1": case "corte_2": case "corte_3": corpo='<rect x="24" y="60" width="192" height="130" rx="10" fill="#262626"/><path d="M104 110l30 18-30 18z" fill="#f4f3ef"/><rect x="24" y="210" width="192" height="8" rx="4" fill="#333"/><rect x="24" y="210" width="'+(60+(k.slice(-1)|0)*50)+'" height="8" rx="4" fill="#2563eb"/>'; break;
+    }
+    return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+CAPA[k]+' (exemplo)">'+
+           '<rect width="'+W+'" height="'+H+'" fill="'+fundo+'"/>'+corpo+etiqueta+'</svg>';
   }
   function drawPhone(){
-    /* cada entrega escolhida (sub-opção) soma seguidores, publicações e fotos no perfil */
-    var subs=[];
+    /* cada serviço escolhido adiciona o seu conteúdo; sem repetir tipos */
+    var subs=[], tipos=[];
     GROUPS.forEach(function(g,gi){ g.subs.forEach(function(sb,si){ if(sel[gi][si]) subs.push(sb); }); });
+    subs.forEach(function(sb){ (SUB_CONTEUDO[sb.t]||[]).forEach(function(k){ if(tipos.indexOf(k)<0) tipos.push(k); }); });
     var c=has(0), f=has(1);
-    var tiles=[];
-    subs.forEach(function(sb){ var tipo=tipoDe(sb.t); for(var k=0;k<3;k++) tiles.push(tipo); });
 
-    $("n-posts").textContent = tiles.length;
+    $("n-posts").textContent = tipos.length;
     $("n-seg").textContent = 10 + subs.length*40;
     $("loc").hidden = !(c||f);
 
@@ -90,10 +119,9 @@
     if(c) hl.push([IC.bag,"Produtos"],[IC.list,"Serviços"],[IC.phone,"Contato"]);
     $("hl").innerHTML=hl.map(function(x){return '<div><i>'+svg(x[0],{s:26,c:"#111",w:1.5})+'</i>'+x[1]+'</div>';}).join('');
 
-    $("feed").innerHTML = tiles.length ?
-      '<div class="p-grid">'+tiles.slice(0,9).map(function(t,i){
-        return '<div class="cell ph" style="background-image:url(\''+FOTOS[i%FOTOS.length]+'\')"></div>';
-      }).join('')+'</div>'
+    var grade = tipos;
+    $("feed").innerHTML = grade.length ?
+      '<div class="p-grid">'+grade.map(function(k,i){ return '<div class="cell ph" style="animation-delay:'+(i*60)+'ms">'+tileSVG(k)+'</div>'; }).join('')+'</div>'
       : '<div class="p-empty"><div class="ring">'+svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',{s:30,c:"#111",w:1.6})+
         '</div><b>Nenhuma publicação ainda</b><span>Escolha um serviço para ver as publicações aparecerem aqui.</span></div>';
 
@@ -102,11 +130,11 @@
       clearTimeout(window.__t);
       var go=function(y){try{pb.scrollTo({top:y,behavior:"smooth"});}catch(e){pb.scrollTop=y;}};
       go(0);
-      if(tiles.length) window.__t=setTimeout(function(){go(Math.max(0,fd.offsetTop-150));},900);
+      if(grade.length) window.__t=setTimeout(function(){go(Math.max(0,fd.offsetTop-150));},900);
     }
     $("cap").textContent = subs.length
       ? subs.length+(subs.length>1?' entregas escolhidas':' entrega escolhida')
-      : 'Perfil da sua empresa hoje';
+      : 'Perfil de demonstração';
   }
 
   /* ---------- frase que muda ---------- */
