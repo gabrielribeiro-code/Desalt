@@ -103,6 +103,7 @@
     return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+CAPA[k]+' (exemplo)">'+
            '<rect width="'+W+'" height="'+H+'" fill="'+fundo+'"/>'+corpo+etiqueta+'</svg>';
   }
+  window.tileSVG=tileSVG;
   function drawPhone(){
     /* cada serviço escolhido adiciona o seu conteúdo; sem repetir tipos */
     var subs=[], tipos=[];

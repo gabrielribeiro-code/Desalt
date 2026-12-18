@@ -687,3 +687,76 @@ section[id],header[id]{scroll-margin-top:86px}
 .p-grid{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
 .cell.ph{display:block;position:relative;width:100%;min-width:0;aspect-ratio:4/5}
 .cell.ph svg{position:absolute;inset:0;width:100%;height:100%}
+
+
+/* ===================================================================
+   NARRATIVA POR ROLAGEM ("Se o seu cliente procura sua empresa hoje...")
+   O celular fica fixo no centro enquanto o texto acompanha a rolagem.
+   As variáveis --t (0 a 1) e --intro são definidas pelo story.js.
+   =================================================================== */
+.narr{position:relative;height:480vh;background:#0b0b0b;color:#f4f3ef;--t:0;--intro:1}
+html:not(.js) .narr{--t:1}
+.story-sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,88px);align-items:center;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.story-copy{position:relative;height:min(62vh,560px)}
+.narr .sx{position:absolute;left:0;right:0;top:50%;margin:0;font-family:var(--serif);font-size:clamp(30px,3.7vw,54px);line-height:1.08;letter-spacing:-.01em;opacity:0;transform:translateY(-50%);will-change:opacity,transform}
+.narr .sx-end{display:grid;gap:26px}
+.sx-cta{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--sans);font-size:16px}
+.narr .btn.ghost{background:transparent;color:#f4f3ef;border:1px solid #6d6b65}
+html:not(.js) .narr .sx{position:relative;opacity:1;transform:none;top:auto;margin-bottom:26px}
+html:not(.js) .narr .sx-end{display:grid;gap:26px}
+
+/* celular */
+.story-phone-wrap{display:grid;justify-items:center;gap:14px}
+.sp{width:100%;max-width:340px;aspect-ratio:9/19.5;border-radius:46px;background:#1c1c1c;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.5);opacity:var(--intro,1);transform:translateY(calc((1 - var(--intro,1)) * 48px))}
+.sp-screen{position:relative;width:100%;height:100%;background:#ffffff;border-radius:36px;overflow:hidden;color:#0b0b0b;display:flex;flex-direction:column}
+.sp-screen::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:24px;border-radius:20px;background:#0b0b0b;z-index:3}
+.sp-top{padding:46px 16px 8px;text-align:center;font-weight:700;font-size:14px}
+.sp-head{display:flex;align-items:center;gap:16px;padding:6px 16px 10px}
+.sp-av{position:relative;width:74px;height:74px;flex:none}
+.sp-av-blank,.sp-av-pro{position:absolute;inset:0;border-radius:50%}
+.sp-av-blank{background:#e6e6e6;opacity:calc(1 - var(--t,0))}
+.sp-av-pro{background:#2563eb;display:grid;place-items:center;opacity:var(--t,0)}
+.sp-stats{flex:1;text-align:center;font-size:12px;color:#444}
+.sp-stats b{display:block;font-size:17px;color:#0b0b0b}
+.sp-bio{padding:0 16px 10px;font-size:12px;line-height:1.35}
+.sp-name{margin:0 0 2px;font-weight:700}
+.sp-bio-pro{margin:0;color:#444;opacity:var(--t,0)}
+.sp-hl{display:flex;gap:12px;padding:4px 16px 12px;opacity:var(--t,0)}
+.sp-hl i{width:46px;height:46px;border-radius:50%;background:#efeeea;border:1px solid #d6d4cd;display:block}
+.sp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-content:start}
+.sp-slot{position:relative;aspect-ratio:4/5;background:#f1f1f1;overflow:hidden}
+.sp-pobre{position:absolute;inset:0;opacity:calc(1 - var(--k,0))}
+.sp-pro{position:absolute;inset:0;opacity:var(--k,0)}
+.sp-pro svg{width:100%;height:100%;display:block}
+/* publicações do início: poucas, sem padrão e sem legenda */
+.pb-1{background:#7b7b7b}
+.pb-2{background:#c9c2b2;transform:rotate(-3deg) scale(1.1)}
+.pb-3{background:#3a3a3a}
+.pb-3::after{content:"";position:absolute;left:18%;top:28%;width:52%;height:34%;background:#e9e9e9;transform:rotate(9deg)}
+.sp-note{margin:0;font-size:12px;color:#8f8d86;text-align:center}
+
+/* sem animação: mostra o texto completo e o perfil final */
+html:not(.js) .narr .sp,.narr.estatica .sp{opacity:1;transform:none}
+.narr.estatica,html:not(.js) .narr{height:auto}
+.narr.estatica .story-sticky,html:not(.js) .story-sticky{position:relative;height:auto;padding-top:96px;padding-bottom:96px;grid-template-columns:1fr}
+.narr.estatica .story-copy,html:not(.js) .story-copy{height:auto;display:grid;gap:22px}
+.narr.estatica .sx,html:not(.js) .narr .sx{position:relative;opacity:1!important;transform:none!important;top:auto;font-size:clamp(26px,3vw,44px)}
+.narr.estatica .sp-slot,html:not(.js) .sp-slot{}
+.narr.estatica .story-phone-wrap,html:not(.js) .story-phone-wrap{order:-1;margin-bottom:36px}
+.narr.estatica{--t:1}
+
+/* celular: o perfil fica no alto e o texto na base */
+@media (max-width:860px){
+  .narr{height:520vh}
+  .story-sticky{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:center;gap:18px;padding-top:72px;padding-bottom:28px}
+  .story-phone-wrap{gap:8px}
+  .sp{max-width:250px}
+  .sp-av{width:60px;height:60px}
+  .story-copy{height:28vh;min-height:150px}
+  .narr .sx{font-size:clamp(24px,7vw,34px)}
+  .sx-cta .btn{padding:10px 18px;font-size:14px}
+  .narr.estatica .story-sticky,html:not(.js) .story-sticky{padding-top:72px}
+}
+@media (max-width:860px){ .story-phone-wrap{order:-1} }
+/* a barra do topo não cobre o celular da narrativa */
+.narr-sticky,.narr .story-sticky{padding-top:76px;padding-bottom:20px}
