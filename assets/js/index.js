@@ -66,17 +66,15 @@
   /* ---------- conteúdo demonstrativo do simulador ----------
      Ilustrações próprias (não são trabalhos reais de clientes).
      Cada tipo aparece uma única vez na grade, por isso não há repetição. */
+  /* fotos reais da própria Desalt (bastidores e equipe), sem repetição */
+  var FOTO_SRC={"bast1":"assets/img/bastidores-1.jpg","bast2":"assets/img/bastidores-2.jpg","bast3":"assets/img/bastidores-3.jpg"};
   var SUB_CONTEUDO={
-    "Pacote de vídeos para redes sociais":["reel_produto","reel_como","reel_duvida"],
-    "Fotografia profissional":["foto_produto","foto_ambiente","foto_equipe"],
-    "Captação com drone":["drone_fachada","drone_terreno","drone_noite"],
-    "Entrevistas e depoimentos":["depo_1","depo_2","depo_3"],
-    "Vídeos curtos para as redes sociais":["corte_1","corte_2","corte_3"]
+    "Pacote de vídeos para redes sociais":["bast1","bast2"],
+    "Fotografia profissional":["bast2","bast3"],
+    "Captação com drone":["bast3"],
+    "Entrevistas e depoimentos":["bast1"],
+    "Vídeos curtos para as redes sociais":["bast2"]
   };
-  var CAPA={reel_produto:"Reel · produto",reel_como:"Reel · como funciona",reel_duvida:"Reel · dúvidas",
-    foto_produto:"Foto · produto",foto_ambiente:"Foto · ambiente",foto_equipe:"Foto · equipe",
-    drone_fachada:"Drone · fachada",drone_terreno:"Drone · terreno",drone_noite:"Drone · noite",
-    depo_1:"Depoimento",depo_2:"Depoimento",depo_3:"Depoimento",corte_1:"Corte · destaque",corte_2:"Corte · bastidores",corte_3:"Corte · resultado"};
   function tileSVG(k){
     var W=240,H=300,base="", corpo="", cor=k.split("_")[0];
     var fundo={reel:"#1d2027",foto:"#e8e6df",drone:"#5d7083",depo:"#262626",corte:"#141414"}[cor];
@@ -122,7 +120,7 @@
 
     var grade = tipos;
     $("feed").innerHTML = grade.length ?
-      '<div class="p-grid">'+grade.map(function(k,i){ return '<div class="cell ph" style="animation-delay:'+(i*60)+'ms">'+tileSVG(k)+'</div>'; }).join('')+'</div>'
+      '<div class="p-grid">'+grade.map(function(k,i){ return '<div class="cell ph" style="animation-delay:'+(i*60)+'ms"><img src="'+FOTO_SRC[k]+'" alt="Bastidores de gravação da Desalt" loading="lazy" decoding="async"></div>'; }).join('')+'</div>'
       : '<div class="p-empty"><div class="ring">'+svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',{s:30,c:"#111",w:1.6})+
         '</div><b>Nenhuma publicação ainda</b><span>Escolha um serviço para ver as publicações aparecerem aqui.</span></div>';
 

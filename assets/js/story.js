@@ -8,13 +8,6 @@
   var slots=story.querySelectorAll('.sp-slot');
   var posts=story.querySelector('.sp-posts');
   var reduzir=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KINDS=['reel_produto','foto_produto','reel_como','foto_ambiente','drone_terreno','foto_equipe','corte_1','depo_2','drone_fachada'];
-
-  /* ilustrações próprias (mesmas da simulação), uma por posição */
-  slots.forEach(function(s,i){
-    var pro=s.querySelector('.sp-pro');
-    if(pro && window.tileSVG && KINDS[i]) pro.innerHTML=window.tileSVG(KINDS[i]);
-  });
 
   if(reduzir){
     story.classList.add('estatica');
@@ -32,7 +25,6 @@
     var t=fixa((p-0.44)/0.16);
     story.style.setProperty('--t', t.toFixed(3));
     story.style.setProperty('--intro', fixa(p/0.06).toFixed(3));
-    if(posts) posts.textContent = t>0.5 ? '9' : '3';
 
     frases.forEach(function(el){
       var a=parseFloat(el.getAttribute('data-from')), b=parseFloat(el.getAttribute('data-to'));

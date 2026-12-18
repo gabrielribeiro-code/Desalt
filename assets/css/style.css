@@ -727,7 +727,6 @@ html:not(.js) .narr .sx-end{display:grid;gap:26px}
 .sp-slot{position:relative;aspect-ratio:4/5;background:#f1f1f1;overflow:hidden}
 .sp-pobre{position:absolute;inset:0;opacity:calc(1 - var(--k,0))}
 .sp-pro{position:absolute;inset:0;opacity:var(--k,0)}
-.sp-pro svg{width:100%;height:100%;display:block}
 /* publicações do início: poucas, sem padrão e sem legenda */
 .pb-1{background:#7b7b7b}
 .pb-2{background:#c9c2b2;transform:rotate(-3deg) scale(1.1)}
@@ -760,3 +759,70 @@ html:not(.js) .narr .sp,.narr.estatica .sp{opacity:1;transform:none}
 @media (max-width:860px){ .story-phone-wrap{order:-1} }
 /* a barra do topo não cobre o celular da narrativa */
 .narr-sticky,.narr .story-sticky{padding-top:76px;padding-bottom:20px}
+
+/* ===================================================================
+   NARRATIVA E SIMULADOR: fotos reais da própria Desalt
+   =================================================================== */
+.narr .sp-pro img,.p-grid .cell.ph img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.sp-pobre img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(.6) brightness(.78);transform:rotate(-2deg) scale(1.12)}
+.sp-pro{position:absolute;inset:0;opacity:var(--k,0)}
+.sp-slot{aspect-ratio:4/5}
+.sp-hl{justify-content:flex-start}
+.sp-hl > div{font-size:10px;text-align:center;color:#444;display:grid;justify-items:center;gap:4px;opacity:1}
+.sp-hl > div i{width:46px;height:46px}
+.sp-tabs{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:10px 18px 16px;border-top:1px solid #e6e6e6;background:#fff}
+.sp-tabs svg{width:22px;height:22px;fill:none;stroke:#0b0b0b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sp-tabs svg path{}
+.sp-screen{padding-bottom:0}
+.narr .sp{aspect-ratio:9/17}
+
+
+/* ===================================================================
+   ANTES E DEPOIS: o mesmo perfil, com uma linha para comparar
+   =================================================================== */
+.ad{padding:clamp(72px,10vw,120px) clamp(16px,4vw,56px);background:#0b0b0b;color:#f4f3ef}
+.ad-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:clamp(32px,6vw,96px);align-items:center}
+.ad h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;margin:14px 0 22px;letter-spacing:-.015em}
+.ad p{color:#b9b7b0;font-size:17px;line-height:1.6;max-width:46ch;margin:0 0 18px}
+.ad .ey{color:#8f8d86;margin:0}
+.ad-pergunta{color:#f4f3ef!important;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px)!important;line-height:1.2;margin-top:28px!important}
+.ad-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ad .btn.ghost{background:transparent;color:#f4f3ef;border:1px solid #6d6b65}
+.ad-palco{display:grid;justify-items:center;gap:16px}
+.ad-phone{position:relative;width:100%;max-width:340px;aspect-ratio:9/18;padding:11px;border-radius:46px;background:#1c1c1c;box-shadow:0 40px 90px rgba(0,0,0,.5);touch-action:pan-y;cursor:ew-resize;user-select:none}
+.ad-inner{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;color:#0b0b0b}
+.ad-inner::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:86px;height:24px;border-radius:20px;background:#0b0b0b;z-index:6}
+.ad-face{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:46px;background:#fff}
+.ad-depois{clip-path:inset(0 0 0 var(--x,50%))}
+.ad-linha{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;z-index:5;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.ad-linha span{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -17px;border-radius:50%;background:#2563eb;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ad-linha span::before,.ad-linha span::after{content:"";position:absolute;top:50%;width:0;height:0;border:5px solid transparent;transform:translateY(-50%)}
+.ad-linha span::before{left:5px;border-right:7px solid #fff;border-left:0}
+.ad-linha span::after{right:5px;border-left:7px solid #fff;border-right:0}
+.ad-top{text-align:center;font-weight:700;font-size:14px;padding:0 0 8px}
+.ad-head{display:flex;align-items:center;gap:16px;padding:6px 16px 10px}
+.ad-av{width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center}
+.ad-antes .ad-av{background:#e6e6e6}
+.ad-depois .ad-av{background:#2563eb}
+.ad-n{flex:1;text-align:center;font-size:12px;color:#444}
+.ad-n b{display:block;font-size:17px;color:#0b0b0b}
+.ad-bio{padding:0 16px 10px;font-size:12px;line-height:1.35}
+.ad-bio b{display:block}
+.ad-bio span{color:#444}
+.ad-hl{display:flex;gap:12px;padding:4px 16px 12px}
+.ad-hl div{font-size:10px;color:#444;text-align:center;display:grid;justify-items:center;gap:4px}
+.ad-hl i{width:46px;height:46px;border-radius:50%;background:#efeeea;border:1px solid #d6d4cd;display:block}
+.ad-antes .ad-hl{visibility:hidden}
+.ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.ad-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ad-antes .ad-grid img{filter:grayscale(1) contrast(.6) brightness(.78);transform:rotate(-2deg) scale(1.12)}
+.ad-tabs{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:10px 18px 16px;border-top:1px solid #e6e6e6}
+.ad-tabs svg{width:22px;height:22px;fill:none;stroke:#0b0b0b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ad-range{display:flex;align-items:center;gap:14px;width:100%;max-width:340px;font-size:13px;color:#9a9891}
+.ad-range input{flex:1;accent-color:#2563eb}
+.ad-nota{font-size:12px;color:#8f8d86;text-align:center;margin:0!important;max-width:none!important}
+@media (max-width:860px){
+  .ad-wrap{grid-template-columns:1fr;gap:40px}
+  .ad-palco{order:-1}
+  .ad-phone{max-width:300px}
+}
